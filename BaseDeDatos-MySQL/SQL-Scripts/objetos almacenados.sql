@@ -114,7 +114,7 @@ select concat("El total de productos de la gama: ", @x, ", es: ", @resultado);
 
 /* PARAMETROS DE UN PROCEDIMIENTO ALMACENADO 
 
-	1- Entrada (IN): Se indica poniendo la palabra IN delante del nombre del parametro. Los parametros de entrad
+	1- Entrada (IN): Se indica poniendo la palabra IN delante del nombre del parametro. Los parametros de entrada
     NO pueden cambiar su valor dentro de procedimiento, es decir, no se pueden modificar. En los lenguajes de 
     programacion, como Java, por ejemplo, seria equivalente a pasar un parametro por valor.
     2- Salida (OUT): Se indica poniendo la palabra OUT delante del nombre del parametro. Cuando se invoca el SP
@@ -210,7 +210,7 @@ select concat("El total de productos de la gama es: ", contar_productos("Ornamen
     si no se establece una caracteristica concreta. 
     
     CONTAINS SQL: Indica que la funcion contiene sentencias de SQL, pero no contiene sentencias de manipulacion de datos DML
-    ( data modification language y tambien existe el grupo DDL(data definition language)
+    ( data modification language) y tambien existe el grupo DDL (data definition language)
 	
     NO SQL: La funcion NO contiene sentencias de SQL
     

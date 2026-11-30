@@ -72,3 +72,6 @@ from t2;
 select AVG(dt.sumatoria_por_columna) `promedio de las sumas parciales`
 from (select SUM(columna) sumatoria_por_columna from t2 group by columna) dt;
 
+
+
+

@@ -6,7 +6,7 @@
     declarations for variables, condition handlers, and cursors;
     and flow control constructs such as loops and conditional tests.
 */
-/* Estructuras de Control (Flow Control Constructs
+/* Estructuras de Control (Flow Control Constructs)
 	
     Sentencias para el control del flujo de ejecucion de un Script (conjunto de sentencias de SQL 
     que tienen relacion entre ellas)
@@ -14,6 +14,7 @@
     1- Sentencias Condicionales, que como su nombre indica evaluan una condicion (expresion)
     que tiene como resultado un valor buleano(boolean) Verdadero o falso para que la ejecucion del script
     continue por una via u otra
+    
 		- IF- THEN- ELSE
         
         La sintaxis:
@@ -53,16 +54,17 @@ select `test`.`SimpleCompare`(10, 5);
 select `test`.`SimpleCompare`(10, 10);
 select `test`.`SimpleCompare`(5, 10);
 
-/* 	Sentencia condicional CASE, alternativa a la sentencia IF-THE-ELSE recomendable cuando hay que evaluar varias condiciones:
+/* 	Sentencia condicional CASE, alternativa a la sentencia IF-THEN-ELSE recomendable cuando hay que evaluar varias condiciones:
 
 	https://dev.mysql.com/doc/refman/9.7/en/case.html
 
-*/
--- a modo de ejemplo: definir el SP que muestra un mensaje en relacion con el dia de la semana que se recibe como parametro
+	a modo de ejemplo: definir el SP que muestra un mensaje en relacion con el dia de la semana que se recibe como parametro
 
-/*¿ por que no creamos una funcion?
+	¿ por que no creamos una funcion?
 
-en este caso podriamos haber creado una funcion porque solo se devuelve un resultado, si fueramos a devolver más que un resultado entonces si que un SP habria sido lo mejor
+	en este caso podriamos haber creado una funcion porque solo se devuelve un resultado, si fueramos a devolver más que un
+    resultado, entonces si que un SP habria sido lo mejor
+
 */
 
 DELIMITER $$
@@ -101,16 +103,16 @@ CREATE DEFINER=`root`@`%` FUNCTION `mensaje_dia`(fecha DATE) RETURNS varchar(100
 BEGIN
     DECLARE mensaje VARCHAR(100);
 
-    CASE DAYOFWEEK(fecha)
-        WHEN 1 THEN SET mensaje = 'Domingo: dia de descanso';
-        WHEN 2 THEN SET mensaje = 'Lunes: comienza la semana';
-        WHEN 3 THEN SET mensaje = 'Martes: a seguir trabajando';
-        WHEN 4 THEN SET mensaje = 'Miercoles: mitad de semana';
-        WHEN 5 THEN SET mensaje = 'Jueves: ya casi es viernes';
-        WHEN 6 THEN SET mensaje = 'Viernes: llega el fin de semana';
-        WHEN 7 THEN SET mensaje = 'Sabado: dia libre';
-        ELSE SET mensaje = 'Fecha no valida';
-    END CASE;
+		CASE DAYOFWEEK(fecha)
+			WHEN 1 THEN SET mensaje = 'Domingo: dia de descanso';
+			WHEN 2 THEN SET mensaje = 'Lunes: comienza la semana';
+			WHEN 3 THEN SET mensaje = 'Martes: a seguir trabajando';
+			WHEN 4 THEN SET mensaje = 'Miercoles: mitad de semana';
+			WHEN 5 THEN SET mensaje = 'Jueves: ya casi es viernes';
+			WHEN 6 THEN SET mensaje = 'Viernes: llega el fin de semana';
+			WHEN 7 THEN SET mensaje = 'Sabado: dia libre';
+			ELSE SET mensaje = 'Fecha no valida';
+		END CASE;
 
     RETURN mensaje;
 END$$
@@ -125,21 +127,23 @@ BEGIN
     DECLARE dia VARCHAR(50) DEFAULT " ";
     DECLARE idioma_actual VARCHAR(20);
     DECLARE diaSemana VARCHAR(100);
-
-    SET idioma_actual = (SELECT @@lc_time_names);
-    SET @@lc_time_names = 'es_ES';
+	
     SET dia = DAYNAME(fecha);
+    SET idioma_actual = (SELECT @@lc_time_names);
+    SET @@lc_time_names = 'es_ES';    
 
-    CASE dia
-        WHEN "Lunes" THEN SET diaSemana = "Hoy es Lunes";
-        WHEN "Martes" THEN SET diaSemana = "Hoy es Martes";
-        WHEN "Miercoles" THEN SET diaSemana = "Hoy es Miercoles";
-        WHEN "Jueves" THEN SET diaSemana = "Hoy es Juernes, los nuevos viernes";
-        WHEN "Viernes" THEN SET diaSemana = "Hoy es Viernes y el cuerpo lo sabe";
-        ELSE SET diaSemana = "Es fin de semana, si?";
-    END CASE;
+		CASE dia
+			WHEN "Lunes" THEN SET diaSemana = "Hoy es Lunes";
+			WHEN "Martes" THEN SET diaSemana = "Hoy es Martes";
+			WHEN "Miercoles" THEN SET diaSemana = "Hoy es Miercoles";
+			WHEN "Jueves" THEN SET diaSemana = "Hoy es Jueves";
+			WHEN "Viernes" THEN SET diaSemana = "Hoy es Viernes";
+			when "Sabado" then set diaSemana = "Hoy es Sabado";
+			when "Domingo" then set diaSemana = "Hoy es Domingo";
+			ELSE SET diaSemana = "Es fin de semana, si?";
+		END CASE;
 
-    SET @@lc_time_names = idioma_actual;
+		SET @@lc_time_names = idioma_actual;
 
     RETURN diaSemana;
 END$$
